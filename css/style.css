@@ -1,0 +1,378 @@
+/* =========================================================
+   Laura Stevens — Portfolio
+   Design concept: the language of the catalog record.
+   Every page borrows structure from library cataloging —
+   MARC field tags, classification numbers, subject tracings —
+   because that vocabulary IS the work.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --ink: #23283B;
+  --ledger-green: #1F3D2E;
+  --ledger-green-dark: #142821;
+  --card-cream: #F1EAD6;
+  --paper: #E7E0CD;
+  --brass: #B8863B;
+  --brass-light: #D2A85C;
+  --stamp-red: #A23E27;
+  --text-muted: #5B5745;
+  --line: #C9BEA0;
+
+  --display: 'Fraunces', serif;
+  --body: 'Source Serif 4', serif;
+  --mono: 'Space Mono', monospace;
+
+  --max: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ledger-green); text-decoration-color: var(--brass); text-underline-offset: 3px; }
+a:hover { color: var(--stamp-red); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--stamp-red); outline-offset: 3px; }
+
+img { max-width: 100%; display: block; }
+
+/* ---------- Top bar: the "catalog drawer label" nav ---------- */
+
+.tab-nav {
+  background: var(--ledger-green);
+  border-bottom: 3px solid var(--brass);
+}
+
+.tab-nav-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.tab-nav .site-mark {
+  font-family: var(--mono);
+  color: var(--card-cream);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 0.9rem 0;
+  text-decoration: none;
+}
+
+.tab-nav .site-mark:hover { color: var(--brass-light); }
+
+.tab-nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem;
+}
+
+.tab-nav a.tab {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--card-cream);
+  text-decoration: none;
+  padding: 1rem 0.9rem;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+}
+
+.tab-nav a.tab:hover { color: var(--brass-light); }
+
+.tab-nav a.tab[aria-current="page"] {
+  color: var(--card-cream);
+  border-bottom-color: var(--brass);
+}
+
+/* ---------- Layout shell ---------- */
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: clamp(2rem, 4.5vw, 2.9rem); line-height: 1.1; }
+h2 { font-size: 1.6rem; margin-top: 0; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1rem; }
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+/* ---------- The catalog card / MARC record (signature element) ---------- */
+
+.record-card {
+  background: var(--card-cream);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brass);
+  box-shadow: 3px 3px 0 rgba(35, 40, 59, 0.08);
+  padding: 2rem 2.1rem;
+  position: relative;
+}
+
+.record-card + .record-card { margin-top: 1.75rem; }
+
+.call-number {
+  position: absolute;
+  top: -13px;
+  left: 2.1rem;
+  background: var(--ledger-green);
+  color: var(--card-cream);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.6rem;
+}
+
+.marc-field {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 0 1rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+  border-top: 1px dotted var(--line);
+}
+
+.marc-field:first-of-type { border-top: none; }
+
+.marc-tag { color: var(--brass); }
+
+.marc-value {
+  font-family: var(--body);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.marc-value.title {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------- Hero (home page) ---------- */
+
+.hero { padding-top: 1rem; margin-bottom: 3.5rem; }
+
+.hero .intro-copy {
+  margin-top: 2.25rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* ---------- Project grid: index cards ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.index-card {
+  background: var(--card-cream);
+  border: 1px solid var(--line);
+  padding: 1.6rem 1.6rem 1.4rem;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 2px 2px 0 rgba(35, 40, 59, 0.06);
+}
+
+.index-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(35, 40, 59, 0.12);
+}
+
+.index-card .call-number { position: static; display: inline-block; margin-bottom: 0.9rem; }
+
+.index-card h3 a { color: var(--ink); text-decoration: none; }
+.index-card h3 a:hover { color: var(--stamp-red); }
+
+.index-card .desc { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 1rem; }
+
+.subject-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.subject-tags span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ledger-green);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.5rem;
+}
+
+/* ---------- See also / subject tracings (cross-reference footer nav) ---------- */
+
+.tracings {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.tracings .label { color: var(--brass); margin-right: 0.5rem; }
+
+.tracings a { margin-right: 1rem; }
+
+/* ---------- Detail page bits ---------- */
+
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-meta dt {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 0.2rem;
+}
+
+.detail-meta dd { margin: 0; }
+
+.detail-body h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--brass);
+  display: inline-block;
+}
+
+.detail-body ul { padding-left: 1.2rem; }
+.detail-body li { margin-bottom: 0.5rem; }
+
+.placeholder-note {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--stamp-red);
+  background: rgba(162,62,39,0.07);
+  border: 1px dashed var(--stamp-red);
+  padding: 0.6rem 0.9rem;
+  margin: 1.5rem 0;
+}
+
+/* ---------- Buttons / links ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--card-cream);
+  background: var(--ledger-green);
+  padding: 0.7rem 1.2rem;
+  border: 1px solid var(--ledger-green);
+}
+
+.btn:hover { background: var(--ledger-green-dark); color: var(--brass-light); }
+
+.btn.outline {
+  background: transparent;
+  color: var(--ledger-green);
+  border-color: var(--ledger-green);
+}
+
+.btn.outline:hover { background: var(--ledger-green); color: var(--card-cream); }
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.contact-list li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  padding: 0.7rem 0;
+  border-top: 1px dotted var(--line);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.contact-list li:first-child { border-top: none; }
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  border-top: 3px solid var(--brass);
+  background: var(--ledger-green);
+  color: var(--card-cream);
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .tab-nav-inner { flex-direction: column; align-items: flex-start; }
+  .marc-field { grid-template-columns: 2.6rem 1fr; }
+  .record-card { padding: 1.5rem 1.4rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .index-card { transition: none; }
+}
